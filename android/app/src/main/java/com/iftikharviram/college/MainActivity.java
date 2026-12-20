@@ -64,6 +64,11 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // Wi-Fi mode dies when the screen sleeps: Android puts the radio into
+        // power-save (DTIM) and stops answering TCP/ICMP from the laptop.
+        // Keeping the screen on while the app is in use keeps the link alive.
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+
         web = findViewById(R.id.web);
         setupView = findViewById(R.id.setup);
         errorView = findViewById(R.id.error);
