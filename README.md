@@ -10,6 +10,7 @@ A full-stack College Management System with a **FastAPI** backend, **Next.js** f
 - [Project Structure](#project-structure)
 - [Setup & Installation](#setup--installation)
 - [Running the Application](#running-the-application)
+- [Android App (APK)](#android-app-apk)
 - [Default Login Credentials](#default-login-credentials)
 - [Modules & Features](#modules--features)
 - [API Documentation](#api-documentation)
@@ -121,6 +122,56 @@ npm run dev
 ```
 
 The frontend runs at `http://localhost:3000`.
+
+---
+
+## Android App (APK)
+
+The `android/` folder is a plain-Java WebView shell (no AndroidX, package
+`com.iftikharviram.college`, minSdk 26 / targetSdk 34) that loads the web app
+from the laptop's servers. Both servers must be running first.
+
+### Build
+
+```bash
+cd android
+# Uses the Gradle distribution already in ~/.gradle/wrapper/dists (gradle 9.8.2)
+GRADLE_BIN=$(ls -d ~/.gradle/wrapper/dists/gradle-9.8.2-all/*/gradle-9.8.2/bin/gradle | head -1)
+"$GRADLE_BIN" assembleDebug assembleRelease
+```
+
+Outputs:
+
+- `android/app/build/outputs/apk/debug/app-debug.apk`
+- `android/app/build/outputs/apk/release/app-release.apk`
+
+### Install on a phone (USB debugging enabled)
+
+```bash
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+### Connecting the app to the servers
+
+Tap the **⚙ (gear) button** in the app to open the server setup screen, then
+pick a mode and press **Open**:
+
+| Mode | Server URL | When to use |
+|------|-----------|-------------|
+| **USB (localhost)** | `http://localhost:3000` | Cable plugged into the laptop. Requires adb reverse forwards: `adb reverse tcp:3000 tcp:3000` and `adb reverse tcp:8000 tcp:8000` |
+| **Wi-Fi** | `http://<laptop-ip>:3000` (e.g. `http://192.168.100.6:3000`) | Phone on the same Wi-Fi as the laptop; no cable needed. The app keeps the screen on while it is open so the connection survives |
+
+The frontend derives the API address from the page URL (port 8000 on the same
+host), so only the frontend URL is configured. A `?api_base=` query parameter
+overrides it and is persisted for later sessions.
+
+Notes:
+
+- The app renders the real Next.js UI, so dynamic pages work exactly as in a
+  browser; logins are stored per server URL (localhost and the LAN address keep
+  separate sessions).
+- If the page fails to load, the app shows an error screen with **Retry** and
+  **Change server** buttons.
 
 ---
 
