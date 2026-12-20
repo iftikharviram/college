@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The college servers run on the laptop over plain http (localhost via
+     adb reverse, or the LAN IP). Some OEM WebViews ignore the manifest's
+     usesCleartextTraffic flag and consult only this config, so allow
+     cleartext explicitly here. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

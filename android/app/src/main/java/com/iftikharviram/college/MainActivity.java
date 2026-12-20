@@ -132,7 +132,7 @@ public class MainActivity extends Activity {
 
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
-                if (filePathCallback != null) filePathCallback.onReceiveFilePaths(null);
+                if (filePathCallback != null) filePathCallback.onReceiveValue(null);
                 filePathCallback = callback;
                 Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
@@ -147,7 +147,7 @@ public class MainActivity extends Activity {
                     startActivityForResult(intent, FILE_PICK);
                 } catch (Exception e) {
                     filePathCallback = null;
-                    callback.onReceiveFilePaths(null);
+                    callback.onReceiveValue(null);
                     Toast.makeText(MainActivity.this, "No file picker available", Toast.LENGTH_SHORT).show();
                 }
                 return true;
@@ -244,7 +244,7 @@ public class MainActivity extends Activity {
                 }
             }
             if (filePathCallback != null) {
-                filePathCallback.onReceiveFilePaths(results);
+                filePathCallback.onReceiveValue(results);
                 filePathCallback = null;
             }
             return;
