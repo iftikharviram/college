@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Graduation cap on the launcher icon (adaptive, 108dp canvas). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Mortarboard -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,34 L28,45 L54,56 L80,45 Z" />
+
+    <!-- Head / cap body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,51 L40,64 C40,69.5 46,74 54,74 C62,74 68,69.5 68,64 L68,51 L54,58 Z" />
+
+    <!-- Tassel -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M80,45 L80,62" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M80,65 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+</vector>

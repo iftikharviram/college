@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">College Management</string>
+    <string name="url_usb">http://localhost:3000</string>
+    <string name="url_wifi">http://192.168.100.6:3000</string>
+    <string name="setup_title">Where does the system run?</string>
+    <string name="setup_subtitle">The college servers run on your laptop. Keep the phone on the same Wi-Fi, or plug the USB cable in.</string>
+    <string name="hint_url">http://192.168.100.6:3000</string>
+    <string name="preset_usb">USB (localhost)</string>
+    <string name="preset_wifi">Wi-Fi (laptop)</string>
+    <string name="save_open">Open</string>
+    <string name="setup_hint">USB mode needs the cable plugged in. Wi-Fi mode works anywhere in the building.</string>
+    <string name="error_title">Can\'t reach the server</string>
+    <string name="error_reach">Could not load %1$s\n\n%2$s\n\nCheck that:\n• the laptop is on and the college servers are running\n• the phone is on the same Wi-Fi (or the USB cable is plugged in)</string>
+    <string name="retry">Retry</string>
+    <string name="change_server">Change server</string>
+    <string name="settings">&#9881;</string>
+</resources>

@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.iftikharviram.college'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.iftikharviram.college"
+        minSdk 26              // Android 8.0+: adaptive icons, modern WebView
+        targetSdk 34           // sideloaded APK - keeps legacy back-button behaviour
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            // Sideload-friendly: signed with the debug key so no keystore is
+            // needed to install the APK on a phone.
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Deliberately empty: the app is a thin WebView shell around the web UI,
+    // so it needs nothing beyond the Android framework.
+}

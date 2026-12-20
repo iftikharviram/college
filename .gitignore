@@ -1,0 +1,30 @@
+# ---- Build / runtime artifacts -------------------------------------------
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+*.tsbuildinfo
+
+# ---- Local environment ----------------------------------------------------
+.env
+.env.*
+
+# ---- Archives, backups, runtime uploads -----------------------------------
+backend.zip
+backups/
+uploads/
+
+# ---- Scratch / test files -------------------------------------------------
+e2e_adm.json
+evil.txt
+test_logo2.png
+
+# ---- Android build outputs ------------------------------------------------
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk

@@ -1,0 +1,5 @@
+// Root build file: the Android Gradle Plugin is versioned here so every
+// module agrees on it. Built with the locally cached Gradle 9.8.2.
+plugins {
+    id 'com.android.application' version '9.5.3' apply false
+}
